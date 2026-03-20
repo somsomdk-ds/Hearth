@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hearth — 나만의 레시피 북</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-
 <style>
   :root {
     --cream: #F5EFE0;
@@ -16,893 +15,194 @@
     --rust: #A0522D;
     --rust-light: #C4763E;
     --sage: #7A8C6E;
-    --sage-light: #9BAD8A;
     --terracotta: #C17D5E;
     --warm-white: #FAF6EE;
     --shadow: rgba(44,36,22,0.12);
   }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--cream); color:var(--ink); font-family:'Crimson Pro',Georgia,serif; font-size:17px; line-height:1.6; min-height:100vh; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:1000; opacity:0.6; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  /* HEADER */
+  .header { background:var(--ink); color:var(--cream); padding:20px 24px 16px; position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; border-bottom:3px solid var(--rust); }
+  .header-logo .brand { font-family:'Playfair Display',serif; font-size:26px; font-weight:700; letter-spacing:0.04em; color:var(--cream); line-height:1; }
+  .header-logo .subtitle { font-family:'Crimson Pro',serif; font-size:12px; font-style:italic; color:var(--parchment); letter-spacing:0.08em; }
+  .header-actions { display:flex; gap:8px; align-items:center; }
+  .btn-icon { background:none; border:1.5px solid rgba(245,239,224,0.3); color:var(--cream); border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; transition:all 0.2s; }
+  .btn-icon:hover { background:rgba(245,239,224,0.1); border-color:var(--parchment); }
 
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Crimson Pro', Georgia, serif;
-    font-size: 17px;
-    line-height: 1.6;
-    min-height: 100vh;
-  }
+  /* NAV */
+  .nav-tabs { background:var(--ink-light); display:flex; border-bottom:2px solid var(--parchment); }
+  .nav-tab { flex:1; padding:10px 8px; text-align:center; cursor:pointer; font-family:'Crimson Pro',serif; font-size:13px; font-weight:500; letter-spacing:0.06em; color:var(--parchment); border:none; background:none; transition:all 0.2s; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .nav-tab .tab-icon { font-size:18px; }
+  .nav-tab .tab-label { font-size:11px; letter-spacing:0.08em; }
+  .nav-tab.active { background:var(--cream); color:var(--ink); border-top:3px solid var(--rust); }
 
-  /* Paper texture overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.6;
-  }
+  /* PAGES */
+  .page { display:none; min-height:calc(100vh - 120px); padding-bottom:80px; }
+  .page.active { display:block; }
 
-  /* ── HEADER ── */
-  .header {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 20px 24px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 3px solid var(--rust);
-  }
+  /* HOME */
+  .home-hero { background:var(--ink); color:var(--cream); padding:28px 24px 24px; position:relative; overflow:hidden; }
+  .home-hero::before { content:'🌿'; position:absolute; right:-10px; top:-10px; font-size:100px; opacity:0.08; transform:rotate(-20deg); }
+  .home-hero h1 { font-family:'Playfair Display',serif; font-size:28px; font-style:italic; font-weight:400; margin-bottom:4px; line-height:1.2; }
+  .home-hero p { font-family:'Crimson Pro',serif; font-size:14px; color:var(--parchment); font-style:italic; }
+  .home-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--parchment); border-bottom:1px solid var(--parchment); }
+  .stat-item { background:var(--warm-white); padding:14px 10px; text-align:center; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:24px; font-weight:700; color:var(--rust); line-height:1; }
+  .stat-label { font-size:11px; color:var(--ink-light); letter-spacing:0.06em; margin-top:2px; }
 
-  .header-logo {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
+  /* CATEGORY ROW */
+  .category-row { padding:16px 16px 8px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+  .category-row::-webkit-scrollbar { display:none; }
+  .cat-chip { flex-shrink:0; padding:6px 14px; border-radius:20px; border:1.5px solid var(--parchment); background:transparent; font-family:'Crimson Pro',serif; font-size:13px; color:var(--ink-light); cursor:pointer; transition:all 0.2s; white-space:nowrap; }
+  .cat-chip.active, .cat-chip:hover { background:var(--rust); border-color:var(--rust); color:var(--cream); }
+  .cat-chip.manage { border-style:dashed; color:var(--sage); }
+  .cat-chip.manage:hover { background:var(--sage); border-color:var(--sage); color:white; }
 
-  .header-logo .brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--cream);
-    line-height: 1;
-  }
+  .section-heading { padding:12px 20px 4px; display:flex; align-items:center; justify-content:space-between; }
+  .section-heading h2 { font-family:'Playfair Display',serif; font-size:20px; font-weight:600; color:var(--ink); }
 
-  .header-logo .subtitle {
-    font-family: 'Crimson Pro', serif;
-    font-size: 12px;
-    font-style: italic;
-    color: var(--parchment);
-    letter-spacing: 0.08em;
-  }
-
-  .header-actions {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .btn-icon {
-    background: none;
-    border: 1.5px solid rgba(245,239,224,0.3);
-    color: var(--cream);
-    border-radius: 50%;
-    width: 38px;
-    height: 38px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: 16px;
-    transition: all 0.2s;
-  }
-  .btn-icon:hover { background: rgba(245,239,224,0.1); border-color: var(--parchment); }
-
-  /* ── NAV TABS ── */
-  .nav-tabs {
-    background: var(--ink-light);
-    display: flex;
-    border-bottom: 2px solid var(--parchment);
-  }
-
-  .nav-tab {
-    flex: 1;
-    padding: 10px 8px;
-    text-align: center;
-    cursor: pointer;
-    font-family: 'Crimson Pro', serif;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--parchment);
-    border: none;
-    background: none;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-
-  .nav-tab .tab-icon { font-size: 18px; }
-  .nav-tab .tab-label { font-size: 11px; letter-spacing: 0.08em; }
-
-  .nav-tab.active {
-    background: var(--cream);
-    color: var(--ink);
-    border-top: 3px solid var(--rust);
-  }
-
-  /* ── PAGES ── */
-  .page { display: none; min-height: calc(100vh - 120px); }
-  .page.active { display: block; }
-
-  /* ── HOME PAGE ── */
-  .home-hero {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 28px 24px 24px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .home-hero::before {
-    content: '🌿';
-    position: absolute;
-    right: -10px;
-    top: -10px;
-    font-size: 100px;
-    opacity: 0.08;
-    transform: rotate(-20deg);
-  }
-
-  .home-hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-style: italic;
-    font-weight: 400;
-    margin-bottom: 4px;
-    line-height: 1.2;
-  }
-
-  .home-hero p {
-    font-family: 'Crimson Pro', serif;
-    font-size: 14px;
-    color: var(--parchment);
-    font-style: italic;
-  }
-
-  .home-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--parchment);
-    border-bottom: 1px solid var(--parchment);
-  }
-
-  .stat-item {
-    background: var(--warm-white);
-    padding: 14px 10px;
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--rust);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 11px;
-    color: var(--ink-light);
-    letter-spacing: 0.06em;
-    margin-top: 2px;
-  }
-
-  /* Category filter */
-  .category-row {
-    padding: 16px 16px 8px;
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .category-row::-webkit-scrollbar { display: none; }
-
-  .cat-chip {
-    flex-shrink: 0;
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1.5px solid var(--parchment);
-    background: transparent;
-    font-family: 'Crimson Pro', serif;
-    font-size: 13px;
-    color: var(--ink-light);
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .cat-chip.active, .cat-chip:hover {
-    background: var(--rust);
-    border-color: var(--rust);
-    color: var(--cream);
-  }
-
-  /* Section heading */
-  .section-heading {
-    padding: 12px 20px 4px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .section-heading h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .section-heading a {
-    font-size: 13px;
-    color: var(--rust);
-    text-decoration: none;
-    font-style: italic;
-  }
-
-  /* Recipe Grid */
-  .recipe-grid {
-    padding: 8px 16px 24px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-
-  .recipe-card {
-    background: var(--warm-white);
-    border-radius: 4px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px var(--shadow), 0 0 0 1px rgba(44,36,22,0.06);
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-    position: relative;
-  }
-
-  .recipe-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px var(--shadow);
-  }
-
-  .recipe-card-img {
-    width: 100%;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    display: block;
-  }
-
-  .recipe-card-img-placeholder {
-    width: 100%;
-    aspect-ratio: 4/3;
-    background: linear-gradient(135deg, var(--cream-dark) 0%, var(--parchment) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-  }
-
-  .recipe-card-body {
-    padding: 12px 12px 10px;
-  }
-
-  .recipe-card-tag {
-    display: inline-block;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--sage);
-    font-family: 'DM Mono', monospace;
-    font-weight: 400;
-    margin-bottom: 4px;
-  }
-
-  .recipe-card-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-    margin-bottom: 6px;
-  }
-
-  .recipe-card-meta {
-    display: flex;
-    gap: 10px;
-    font-size: 12px;
-    color: var(--ink-light);
-    font-style: italic;
-  }
-
-  .recipe-card-badge {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: var(--rust);
-    color: white;
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    padding: 3px 7px;
-    border-radius: 2px;
-  }
+  /* RECIPE GRID */
+  .recipe-grid { padding:8px 16px 24px; display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .recipe-card { background:var(--warm-white); border-radius:4px; overflow:hidden; box-shadow:0 2px 8px var(--shadow),0 0 0 1px rgba(44,36,22,0.06); cursor:pointer; transition:transform 0.2s,box-shadow 0.2s; position:relative; animation:fadeIn 0.3s ease both; }
+  .recipe-card:hover { transform:translateY(-2px); box-shadow:0 6px 16px var(--shadow); }
+  .recipe-card-img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+  .recipe-card-img-placeholder { width:100%; aspect-ratio:4/3; background:linear-gradient(135deg,var(--cream-dark) 0%,var(--parchment) 100%); display:flex; align-items:center; justify-content:center; font-size:40px; }
+  .recipe-card-body { padding:12px 12px 10px; }
+  .recipe-card-tag { display:inline-block; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage); font-family:'DM Mono',monospace; margin-bottom:4px; }
+  .recipe-card-name { font-family:'Playfair Display',serif; font-size:15px; font-weight:600; color:var(--ink); line-height:1.3; margin-bottom:6px; }
+  .recipe-card-meta { display:flex; gap:10px; font-size:12px; color:var(--ink-light); font-style:italic; }
+  .recipe-card-badge { position:absolute; top:8px; right:8px; background:var(--rust); color:white; font-size:10px; font-family:'DM Mono',monospace; padding:3px 7px; border-radius:2px; }
 
   /* FAB */
-  .fab {
-    position: fixed;
-    bottom: 24px;
-    right: 20px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--rust);
-    color: white;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(160,82,45,0.4);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 50;
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .fab:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(160,82,45,0.5); }
+  .fab { position:fixed; bottom:24px; right:20px; width:56px; height:56px; border-radius:50%; background:var(--rust); color:white; border:none; font-size:24px; cursor:pointer; box-shadow:0 4px 16px rgba(160,82,45,0.4); display:flex; align-items:center; justify-content:center; z-index:50; transition:transform 0.2s,box-shadow 0.2s; }
+  .fab:hover { transform:scale(1.08); box-shadow:0 6px 20px rgba(160,82,45,0.5); }
 
-  /* ── ADD PAGE ── */
-  .add-page {
-    padding: 24px 20px;
-  }
+  /* ADD PAGE */
+  .add-page { padding:24px 20px; }
+  .add-page h2 { font-family:'Playfair Display',serif; font-size:24px; font-style:italic; color:var(--ink); margin-bottom:4px; }
+  .add-page .desc { font-size:14px; color:var(--ink-light); font-style:italic; margin-bottom:24px; }
+  .api-section { background:var(--warm-white); border:1px solid var(--parchment); border-radius:6px; padding:16px; margin-bottom:16px; }
+  .api-section label { display:block; font-size:12px; font-family:'DM Mono',monospace; color:var(--ink-light); letter-spacing:0.06em; margin-bottom:6px; }
+  .api-section input { width:100%; padding:10px 12px; border:1.5px solid var(--parchment); border-radius:4px; background:var(--cream); font-family:'DM Mono',monospace; font-size:13px; color:var(--ink); outline:none; transition:border-color 0.2s; }
+  .api-section input:focus { border-color:var(--rust); }
+  .api-hint { font-size:11px; color:var(--sage); font-style:italic; margin-top:6px; }
+  label.upload-zone { cursor:pointer; display:block; }
+  .upload-zone { border:2px dashed var(--parchment); border-radius:8px; padding:32px 20px; text-align:center; transition:all 0.2s; background:var(--warm-white); margin-bottom:20px; }
+  .upload-zone:hover, .upload-zone.dragover { border-color:var(--rust); background:#FBF5EA; }
+  .upload-zone .upload-icon { font-size:40px; margin-bottom:10px; }
+  .upload-zone h3 { font-family:'Playfair Display',serif; font-size:17px; color:var(--ink); margin-bottom:4px; }
+  .upload-zone p { font-size:13px; color:var(--ink-light); font-style:italic; }
+  .upload-preview { position:relative; margin-bottom:16px; border-radius:8px; overflow:hidden; border:1.5px solid var(--parchment); display:none; }
+  .upload-preview img { width:100%; max-height:240px; object-fit:cover; display:block; }
+  .upload-preview .preview-overlay { position:absolute; top:8px; right:8px; background:rgba(44,36,22,0.7); color:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; }
+  .btn-primary { width:100%; padding:14px; background:var(--rust); color:white; border:none; border-radius:4px; font-family:'Playfair Display',serif; font-size:16px; font-style:italic; cursor:pointer; transition:background 0.2s; margin-bottom:12px; }
+  .btn-primary:hover { background:var(--rust-light); }
+  .btn-primary:disabled { background:var(--parchment); cursor:not-allowed; }
+  .analyzing-state { text-align:center; padding:30px; display:none; }
+  .spinner { width:40px; height:40px; border:3px solid var(--parchment); border-top-color:var(--rust); border-radius:50%; animation:spin 0.8s linear infinite; margin:0 auto 12px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .result-form { background:var(--warm-white); border:1.5px solid var(--parchment); border-radius:8px; padding:20px; margin-bottom:16px; display:none; }
+  .result-form.visible { display:block; }
+  .form-field { margin-bottom:14px; }
+  .form-label { display:block; font-size:11px; font-family:'DM Mono',monospace; letter-spacing:0.08em; color:var(--ink-light); margin-bottom:5px; }
+  .form-input { width:100%; padding:10px 12px; border:1.5px solid var(--parchment); border-radius:4px; background:var(--cream); font-family:'Crimson Pro',serif; font-size:15px; color:var(--ink); outline:none; }
+  .form-input:focus { border-color:var(--rust); }
+  .form-textarea { width:100%; padding:10px 12px; border:1.5px solid var(--parchment); border-radius:4px; background:var(--cream); font-family:'Crimson Pro',serif; font-size:15px; color:var(--ink); outline:none; resize:vertical; min-height:80px; }
+  .form-textarea:focus { border-color:var(--rust); }
+  .btn-secondary { width:100%; padding:12px; background:transparent; color:var(--rust); border:1.5px solid var(--rust); border-radius:4px; font-family:'Playfair Display',serif; font-size:15px; font-style:italic; cursor:pointer; transition:all 0.2s; }
+  .btn-secondary:hover { background:var(--rust); color:white; }
+  .error-box { background:#FDF0EC; border:1.5px solid var(--terracotta); border-radius:6px; padding:12px 16px; font-size:14px; color:var(--rust); margin-bottom:12px; display:none; }
+  .error-box.visible { display:block; }
 
-  .add-page h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    font-style: italic;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
+  /* DETAIL */
+  .detail-hero { position:relative; }
+  .detail-hero img { width:100%; height:220px; object-fit:cover; display:block; }
+  .detail-hero-placeholder { width:100%; height:180px; background:linear-gradient(135deg,var(--ink) 0%,var(--ink-light) 100%); display:flex; align-items:center; justify-content:center; font-size:60px; }
+  .detail-back { position:absolute; top:12px; left:12px; background:rgba(44,36,22,0.6); color:white; border:none; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; }
+  .detail-fav { position:absolute; top:12px; right:12px; background:rgba(44,36,22,0.6); color:white; border:none; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:18px; }
+  .detail-img-btn { position:absolute; top:12px; right:56px; background:rgba(44,36,22,0.6); color:white; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; }
+  .detail-body { padding:20px; }
+  .detail-tag { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--sage); font-family:'DM Mono',monospace; }
+  .detail-title { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:var(--ink); line-height:1.2; margin:6px 0 4px; }
+  .detail-meta { display:flex; gap:16px; font-size:13px; color:var(--ink-light); font-style:italic; margin-bottom:20px; flex-wrap:wrap; }
+  .nutrition-card { background:var(--ink); border-radius:6px; padding:16px; margin-bottom:20px; color:var(--cream); }
+  .nutrition-title { font-family:'Playfair Display',serif; font-size:14px; font-style:italic; color:var(--parchment); margin-bottom:12px; }
+  .nutrition-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .nutrition-item { text-align:center; }
+  .nutrition-value { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--cream); }
+  .nutrition-unit { font-size:10px; color:var(--parchment); }
+  .nutrition-label { font-size:10px; color:var(--parchment); font-family:'DM Mono',monospace; letter-spacing:0.06em; }
+  .divider { border:none; border-top:1px solid var(--parchment); margin:18px 0; position:relative; }
+  .divider::after { content:'❧'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--cream); padding:0 8px; color:var(--parchment); font-size:14px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:18px; font-weight:600; color:var(--ink); margin-bottom:12px; }
+  .ingredient-list { list-style:none; margin-bottom:8px; }
+  .ingredient-item { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--cream-dark); font-size:15px; }
+  .ingredient-item:last-child { border-bottom:none; }
+  .ing-dot { width:8px; height:8px; border-radius:50%; background:var(--parchment); flex-shrink:0; }
+  .ing-dot.have { background:var(--sage); }
+  .ing-dot.need { background:var(--terracotta); }
+  .ing-name { flex:1; color:var(--ink); }
+  .ing-status { font-size:10px; font-family:'DM Mono',monospace; padding:2px 6px; border-radius:2px; }
+  .ing-status.have { background:#E8F0E4; color:var(--sage); }
+  .ing-status.need { background:#F5E8E0; color:var(--terracotta); }
+  .step-list { list-style:none; }
+  .step-item { display:flex; gap:14px; margin-bottom:18px; }
+  .step-num { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; color:var(--parchment); line-height:1; flex-shrink:0; width:28px; text-align:right; }
+  .step-text { font-size:15px; color:var(--ink); line-height:1.6; padding-top:4px; }
 
-  .add-page .desc {
-    font-size: 14px;
-    color: var(--ink-light);
-    font-style: italic;
-    margin-bottom: 24px;
-  }
+  /* PANTRY */
+  .pantry-page { padding:0 0 80px; }
+  .pantry-header { background:var(--ink); color:var(--cream); padding:20px 20px 16px; }
+  .pantry-header h2 { font-family:'Playfair Display',serif; font-size:22px; font-style:italic; margin-bottom:2px; }
+  .pantry-header p { font-size:13px; color:var(--parchment); font-style:italic; }
+  .pantry-add-bar { display:flex; gap:8px; padding:16px; background:var(--warm-white); border-bottom:1px solid var(--parchment); }
+  .pantry-add-bar input { flex:1; padding:10px 14px; border:1.5px solid var(--parchment); border-radius:4px; background:var(--cream); font-family:'Crimson Pro',serif; font-size:15px; color:var(--ink); outline:none; }
+  .pantry-add-bar input:focus { border-color:var(--rust); }
+  .pantry-add-bar button { padding:10px 18px; background:var(--rust); color:white; border:none; border-radius:4px; font-family:'Playfair Display',serif; font-size:14px; cursor:pointer; }
+  .pantry-section { padding:16px 20px 8px; }
+  .pantry-section-title { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.1em; color:var(--ink-light); margin-bottom:10px; }
+  .pantry-grid { display:flex; flex-wrap:wrap; gap:8px; padding:0 20px 16px; }
+  .pantry-chip { display:flex; align-items:center; gap:6px; padding:7px 12px; background:var(--warm-white); border:1.5px solid var(--parchment); border-radius:20px; font-family:'Crimson Pro',serif; font-size:14px; color:var(--ink); }
+  .pantry-chip .chip-remove { background:none; border:none; color:var(--parchment); cursor:pointer; font-size:14px; line-height:1; padding:0; display:flex; align-items:center; }
+  .pantry-chip .chip-remove:hover { color:var(--terracotta); }
 
-  /* Upload zone */
-  .upload-zone {
-    border: 2px dashed var(--parchment);
-    border-radius: 8px;
-    padding: 32px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: var(--warm-white);
-    margin-bottom: 20px;
-  }
-  label.upload-zone { cursor: pointer; display: block; }
-  .upload-zone:hover, .upload-zone.dragover {
-    border-color: var(--rust);
-    background: #FBF5EA;
-  }
-  .upload-zone .upload-icon { font-size: 40px; margin-bottom: 10px; }
-  .upload-zone h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-  .upload-zone p { font-size: 13px; color: var(--ink-light); font-style: italic; }
+  /* CATEGORY MODAL */
+  .modal-overlay { position:fixed; inset:0; background:rgba(44,36,22,0.5); z-index:200; display:none; align-items:flex-end; justify-content:center; }
+  .modal-overlay.open { display:flex; }
+  .modal-sheet { background:var(--warm-white); border-radius:16px 16px 0 0; width:100%; max-width:480px; padding:24px 20px 40px; max-height:80vh; overflow-y:auto; }
+  .modal-title { font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:var(--ink); margin-bottom:4px; }
+  .modal-desc { font-size:13px; color:var(--ink-light); font-style:italic; margin-bottom:20px; }
+  .modal-add-bar { display:flex; gap:8px; margin-bottom:20px; }
+  .modal-add-bar input { flex:1; padding:10px 14px; border:1.5px solid var(--parchment); border-radius:4px; background:var(--cream); font-family:'Crimson Pro',serif; font-size:15px; color:var(--ink); outline:none; }
+  .modal-add-bar input:focus { border-color:var(--rust); }
+  .modal-add-bar button { padding:10px 16px; background:var(--rust); color:white; border:none; border-radius:4px; font-family:'Playfair Display',serif; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .cat-manage-list { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+  .cat-manage-item { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:var(--cream); border:1.5px solid var(--parchment); border-radius:6px; }
+  .cat-manage-name { font-family:'Crimson Pro',serif; font-size:15px; color:var(--ink); }
+  .cat-manage-del { background:none; border:none; color:var(--parchment); cursor:pointer; font-size:18px; padding:0; line-height:1; }
+  .cat-manage-del:hover { color:var(--terracotta); }
+  .cat-locked { font-size:11px; color:var(--parchment); font-family:'DM Mono',monospace; }
+  .modal-close { width:100%; padding:12px; background:var(--ink); color:var(--cream); border:none; border-radius:4px; font-family:'Playfair Display',serif; font-size:15px; font-style:italic; cursor:pointer; }
 
-  /* API key input */
-  .api-section {
-    background: var(--warm-white);
-    border: 1px solid var(--parchment);
-    border-radius: 6px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .api-section label {
-    display: block;
-    font-size: 12px;
-    font-family: 'DM Mono', monospace;
-    color: var(--ink-light);
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-  }
-  .api-section input {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--parchment);
-    border-radius: 4px;
-    background: var(--cream);
-    font-family: 'DM Mono', monospace;
-    font-size: 13px;
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .api-section input:focus { border-color: var(--rust); }
-  .api-hint { font-size: 11px; color: var(--sage); font-style: italic; margin-top: 6px; }
+  /* TOAST */
+  .toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--cream); padding:10px 20px; border-radius:4px; font-family:'Crimson Pro',serif; font-size:14px; font-style:italic; opacity:0; transition:all 0.3s; z-index:300; white-space:nowrap; pointer-events:none; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
-  /* Upload preview */
-  .upload-preview {
-    position: relative;
-    margin-bottom: 16px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1.5px solid var(--parchment);
-    display: none;
-  }
-  .upload-preview img {
-    width: 100%;
-    max-height: 240px;
-    object-fit: cover;
-    display: block;
-  }
-  .upload-preview .preview-overlay {
-    position: absolute;
-    top: 8px; right: 8px;
-    background: rgba(44,36,22,0.7);
-    color: white;
-    border-radius: 50%;
-    width: 28px; height: 28px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: 14px;
-  }
-
-  /* Analyze btn */
-  .btn-primary {
-    width: 100%;
-    padding: 14px;
-    background: var(--rust);
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
-    font-style: italic;
-    cursor: pointer;
-    transition: background 0.2s;
-    margin-bottom: 12px;
-  }
-  .btn-primary:hover { background: var(--rust-light); }
-  .btn-primary:disabled { background: var(--parchment); cursor: not-allowed; }
-
-  /* Loading state */
-  .analyzing-state {
-    text-align: center;
-    padding: 30px;
-    display: none;
-  }
-  .spinner {
-    width: 40px; height: 40px;
-    border: 3px solid var(--parchment);
-    border-top-color: var(--rust);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 12px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ── RESULT / DETAIL PAGE ── */
-  .detail-hero {
-    position: relative;
-  }
-  .detail-hero img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-  }
-  .detail-hero-placeholder {
-    width: 100%;
-    height: 180px;
-    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-light) 100%);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 60px;
-  }
-  .detail-back {
-    position: absolute;
-    top: 12px; left: 12px;
-    background: rgba(44,36,22,0.6);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 36px; height: 36px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: 16px;
-  }
-  .detail-fav {
-    position: absolute;
-    top: 12px; right: 12px;
-    background: rgba(44,36,22,0.6);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 36px; height: 36px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: 18px;
-  }
-
-  .detail-body { padding: 20px; }
-
-  .detail-tag {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--sage);
-    font-family: 'DM Mono', monospace;
-  }
-
-  .detail-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1.2;
-    margin: 6px 0 4px;
-  }
-
-  .detail-meta {
-    display: flex;
-    gap: 16px;
-    font-size: 13px;
-    color: var(--ink-light);
-    font-style: italic;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-
-  /* Nutrition bar */
-  .nutrition-card {
-    background: var(--ink);
-    border-radius: 6px;
-    padding: 16px;
-    margin-bottom: 20px;
-    color: var(--cream);
-  }
-  .nutrition-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    font-style: italic;
-    color: var(--parchment);
-    margin-bottom: 12px;
-    letter-spacing: 0.04em;
-  }
-  .nutrition-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-  .nutrition-item { text-align: center; }
-  .nutrition-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--cream);
-  }
-  .nutrition-unit { font-size: 10px; color: var(--parchment); }
-  .nutrition-label { font-size: 10px; color: var(--parchment); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; }
-
-  /* Divider */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--parchment);
-    margin: 18px 0;
-    position: relative;
-  }
-  .divider::after {
-    content: '❧';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--cream);
-    padding: 0 8px;
-    color: var(--parchment);
-    font-size: 14px;
-  }
-
-  /* Section title */
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 12px;
-  }
-
-  /* Ingredients */
-  .ingredient-list { list-style: none; margin-bottom: 8px; }
-  .ingredient-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--cream-dark);
-    font-size: 15px;
-  }
-  .ingredient-item:last-child { border-bottom: none; }
-  .ing-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--parchment);
-    flex-shrink: 0;
-  }
-  .ing-dot.have { background: var(--sage); }
-  .ing-dot.need { background: var(--terracotta); }
-  .ing-name { flex: 1; color: var(--ink); }
-  .ing-amount { color: var(--ink-light); font-style: italic; font-size: 13px; }
-  .ing-status {
-    font-size: 10px;
-    font-family: 'DM Mono', monospace;
-    padding: 2px 6px;
-    border-radius: 2px;
-  }
-  .ing-status.have { background: #E8F0E4; color: var(--sage); }
-  .ing-status.need { background: #F5E8E0; color: var(--terracotta); }
-
-  /* Steps */
-  .step-list { list-style: none; }
-  .step-item {
-    display: flex;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-  .step-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--parchment);
-    line-height: 1;
-    flex-shrink: 0;
-    width: 28px;
-    text-align: right;
-  }
-  .step-text {
-    font-size: 15px;
-    color: var(--ink);
-    line-height: 1.6;
-    padding-top: 4px;
-  }
-
-  /* ── PANTRY PAGE ── */
-  .pantry-page { padding: 0 0 80px; }
-
-  .pantry-header {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 20px 20px 16px;
-  }
-  .pantry-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-style: italic;
-    margin-bottom: 2px;
-  }
-  .pantry-header p { font-size: 13px; color: var(--parchment); font-style: italic; }
-
-  .pantry-add-bar {
-    display: flex;
-    gap: 8px;
-    padding: 16px;
-    background: var(--warm-white);
-    border-bottom: 1px solid var(--parchment);
-  }
-  .pantry-add-bar input {
-    flex: 1;
-    padding: 10px 14px;
-    border: 1.5px solid var(--parchment);
-    border-radius: 4px;
-    background: var(--cream);
-    font-family: 'Crimson Pro', serif;
-    font-size: 15px;
-    color: var(--ink);
-    outline: none;
-  }
-  .pantry-add-bar input:focus { border-color: var(--rust); }
-  .pantry-add-bar button {
-    padding: 10px 18px;
-    background: var(--rust);
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-family: 'Playfair Display', serif;
-    font-size: 14px;
-    cursor: pointer;
-  }
-
-  .pantry-section {
-    padding: 16px 20px 8px;
-  }
-  .pantry-section-title {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--ink-light);
-    margin-bottom: 10px;
-  }
-
-  .pantry-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 0 20px 16px;
-  }
-
-  .pantry-chip {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 12px;
-    background: var(--warm-white);
-    border: 1.5px solid var(--parchment);
-    border-radius: 20px;
-    font-family: 'Crimson Pro', serif;
-    font-size: 14px;
-    color: var(--ink);
-  }
-
-  .pantry-chip .chip-remove {
-    background: none;
-    border: none;
-    color: var(--parchment);
-    cursor: pointer;
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    display: flex; align-items: center;
-  }
-  .pantry-chip .chip-remove:hover { color: var(--terracotta); }
-
-  /* Result form after AI analysis */
-  .result-form {
-    background: var(--warm-white);
-    border: 1.5px solid var(--parchment);
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 16px;
-    display: none;
-  }
-  .result-form.visible { display: block; }
-
-  .form-field { margin-bottom: 14px; }
-  .form-label {
-    display: block;
-    font-size: 11px;
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 0.08em;
-    color: var(--ink-light);
-    margin-bottom: 5px;
-  }
-  .form-input {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--parchment);
-    border-radius: 4px;
-    background: var(--cream);
-    font-family: 'Crimson Pro', serif;
-    font-size: 15px;
-    color: var(--ink);
-    outline: none;
-  }
-  .form-input:focus { border-color: var(--rust); }
-  .form-textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--parchment);
-    border-radius: 4px;
-    background: var(--cream);
-    font-family: 'Crimson Pro', serif;
-    font-size: 15px;
-    color: var(--ink);
-    outline: none;
-    resize: vertical;
-    min-height: 80px;
-  }
-  .form-textarea:focus { border-color: var(--rust); }
-
-  .btn-secondary {
-    width: 100%;
-    padding: 12px;
-    background: transparent;
-    color: var(--rust);
-    border: 1.5px solid var(--rust);
-    border-radius: 4px;
-    font-family: 'Playfair Display', serif;
-    font-size: 15px;
-    font-style: italic;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn-secondary:hover { background: var(--rust); color: white; }
-
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 80px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: var(--cream);
-    padding: 10px 20px;
-    border-radius: 4px;
-    font-family: 'Crimson Pro', serif;
-    font-size: 14px;
-    font-style: italic;
-    opacity: 0;
-    transition: all 0.3s;
-    z-index: 200;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* Error */
-  .error-box {
-    background: #FDF0EC;
-    border: 1.5px solid var(--terracotta);
-    border-radius: 6px;
-    padding: 12px 16px;
-    font-size: 14px;
-    color: var(--rust);
-    margin-bottom: 12px;
-    display: none;
-  }
-  .error-box.visible { display: block; }
-
-  /* Responsive */
-  @media (min-width: 480px) {
-    .recipe-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 360px) {
-    .recipe-grid { grid-template-columns: 1fr; }
-  }
-
-  /* Animations */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .recipe-card { animation: fadeIn 0.3s ease both; }
-  .recipe-card:nth-child(2) { animation-delay: 0.05s; }
-  .recipe-card:nth-child(3) { animation-delay: 0.1s; }
-  .recipe-card:nth-child(4) { animation-delay: 0.15s; }
-
-  .empty-state {
-    text-align: center;
-    padding: 48px 24px;
-    color: var(--ink-light);
-  }
-  .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
-  .empty-state h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-style: italic;
-    margin-bottom: 6px;
-  }
-  .empty-state p { font-size: 14px; font-style: italic; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .recipe-card:nth-child(2) { animation-delay:0.05s; }
+  .recipe-card:nth-child(3) { animation-delay:0.1s; }
+  .recipe-card:nth-child(4) { animation-delay:0.15s; }
+  .empty-state { text-align:center; padding:48px 24px; color:var(--ink-light); }
+  .empty-state .empty-icon { font-size:48px; margin-bottom:12px; }
+  .empty-state h3 { font-family:'Playfair Display',serif; font-size:20px; font-style:italic; margin-bottom:6px; }
+  .empty-state p { font-size:14px; font-style:italic; }
+  @media (max-width:360px) { .recipe-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="header">
   <div class="header-logo">
     <span class="brand">Hearth</span>
@@ -910,109 +210,63 @@
   </div>
   <div class="header-actions">
     <button class="btn-icon" onclick="showToast('🔍 검색 기능은 V2에서 추가될 예정이에요')">🔍</button>
-    <button class="btn-icon" onclick="showToast('⚙️ 설정 기능은 V2에서 추가될 예정이에요')">⚙️</button>
   </div>
 </header>
 
-<!-- NAV -->
 <nav class="nav-tabs">
-  <button class="nav-tab active" onclick="switchPage('home', this)">
-    <span class="tab-icon">📖</span>
-    <span class="tab-label">레시피</span>
+  <button class="nav-tab active" onclick="switchPage('home',this)">
+    <span class="tab-icon">📖</span><span class="tab-label">레시피</span>
   </button>
-  <button class="nav-tab" onclick="switchPage('add', this)">
-    <span class="tab-icon">✨</span>
-    <span class="tab-label">추가하기</span>
+  <button class="nav-tab" onclick="switchPage('add',this)">
+    <span class="tab-icon">✨</span><span class="tab-label">추가하기</span>
   </button>
-  <button class="nav-tab" onclick="switchPage('pantry', this)">
-    <span class="tab-icon">🧺</span>
-    <span class="tab-label">내 재료함</span>
+  <button class="nav-tab" onclick="switchPage('pantry',this)">
+    <span class="tab-icon">🧺</span><span class="tab-label">내 재료함</span>
   </button>
 </nav>
 
-<!-- ── HOME PAGE ── -->
+<!-- HOME -->
 <div id="page-home" class="page active">
   <div class="home-hero">
     <h1>오늘은 무엇을<br>요리할까요?</h1>
     <p>부엌에서 꺼내보는 나만의 레시피 북</p>
   </div>
-
   <div class="home-stats">
-    <div class="stat-item">
-      <div class="stat-num" id="stat-recipes">0</div>
-      <div class="stat-label">레시피</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num" id="stat-pantry">0</div>
-      <div class="stat-label">보유 재료</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num" id="stat-ready">0</div>
-      <div class="stat-label">바로 만들 수<br>있는 요리</div>
-    </div>
+    <div class="stat-item"><div class="stat-num" id="stat-recipes">0</div><div class="stat-label">레시피</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-pantry">0</div><div class="stat-label">보유 재료</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-ready">-</div><div class="stat-label">바로 만들 수 있는 요리</div></div>
   </div>
-
-  <div class="category-row" id="category-row">
-    <button class="cat-chip active" onclick="filterCategory('all', this)">전체</button>
-    <button class="cat-chip" onclick="filterCategory('한식', this)">🍲 한식</button>
-    <button class="cat-chip" onclick="filterCategory('양식', this)">🍝 양식</button>
-    <button class="cat-chip" onclick="filterCategory('일식', this)">🍱 일식</button>
-    <button class="cat-chip" onclick="filterCategory('중식', this)">🥟 중식</button>
-    <button class="cat-chip" onclick="filterCategory('베이킹', this)">🧁 베이킹</button>
-    <button class="cat-chip" onclick="filterCategory('샐러드', this)">🥗 샐러드</button>
-  </div>
-
-  <div class="section-heading">
-    <h2>저장된 레시피</h2>
-  </div>
-
-  <div class="recipe-grid" id="recipe-grid">
-    <!-- populated by JS -->
-  </div>
+  <div class="category-row" id="category-row"></div>
+  <div class="section-heading"><h2>저장된 레시피</h2></div>
+  <div class="recipe-grid" id="recipe-grid"></div>
 </div>
 
-<!-- ── ADD PAGE ── -->
+<!-- ADD -->
 <div id="page-add" class="page">
   <div class="add-page">
     <h2>레시피 추가하기</h2>
     <p class="desc">사진을 올리면 AI가 재료, 순서, 영양정보를 자동으로 읽어드려요</p>
-
-    <!-- API Key -->
     <div class="api-section">
       <label>CLAUDE API KEY</label>
-      <input type="password" id="api-key-input" placeholder="sk-ant-..." value="">
+      <input type="password" id="api-key-input" placeholder="sk-ant-...">
       <p class="api-hint">💡 API 키는 이 기기에만 저장되며, 서버로 전송되지 않아요</p>
     </div>
-
-    <!-- Upload zone -->
     <label class="upload-zone" id="upload-zone" for="file-input">
       <div class="upload-icon">📸</div>
       <h3>사진을 올려주세요</h3>
       <p>갤러리에서 선택하거나 드래그해서 올려주세요<br>인스타 캡처, 요리책 사진 모두 OK</p>
     </label>
     <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileSelect(event)">
-
-    <!-- Preview -->
     <div class="upload-preview" id="upload-preview">
       <img id="preview-img" src="" alt="">
       <div class="preview-overlay" onclick="clearUpload()">✕</div>
     </div>
-
-    <!-- Error -->
     <div class="error-box" id="error-box"></div>
-
-    <!-- Analyze button -->
-    <button class="btn-primary" id="analyze-btn" onclick="analyzeRecipe()" disabled>
-      🌿 AI로 레시피 분석하기
-    </button>
-
-    <!-- Loading -->
+    <button class="btn-primary" id="analyze-btn" onclick="analyzeRecipe()" disabled>🌿 AI로 레시피 분석하기</button>
     <div class="analyzing-state" id="analyzing-state">
       <div class="spinner"></div>
-      <p style="font-style:italic; color:var(--ink-light)">레시피를 읽고 있어요...</p>
+      <p style="font-style:italic;color:var(--ink-light)">레시피를 읽고 있어요...</p>
     </div>
-
-    <!-- Result Form -->
     <div class="result-form" id="result-form">
       <div class="form-field">
         <label class="form-label">레시피 이름</label>
@@ -1020,20 +274,11 @@
       </div>
       <div class="form-field">
         <label class="form-label">카테고리</label>
-        <select class="form-input" id="r-category">
-          <option>한식</option><option>양식</option><option>일식</option>
-          <option>중식</option><option>베이킹</option><option>샐러드</option><option>기타</option>
-        </select>
+        <select class="form-input" id="r-category"></select>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" class="form-field">
-        <div>
-          <label class="form-label">조리 시간</label>
-          <input class="form-input" id="r-time" type="text" placeholder="예: 30분">
-        </div>
-        <div>
-          <label class="form-label">인분</label>
-          <input class="form-input" id="r-servings" type="text" placeholder="예: 2인분">
-        </div>
+        <div><label class="form-label">조리 시간</label><input class="form-input" id="r-time" type="text" placeholder="예: 30분"></div>
+        <div><label class="form-label">인분</label><input class="form-input" id="r-servings" type="text" placeholder="예: 2인분"></div>
       </div>
       <div class="form-field">
         <label class="form-label">재료 (줄바꿈으로 구분)</label>
@@ -1044,22 +289,10 @@
         <textarea class="form-textarea" id="r-steps" rows="6"></textarea>
       </div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" class="form-field">
-        <div>
-          <label class="form-label">탄수화물(g)</label>
-          <input class="form-input" id="r-carb" type="number" placeholder="0">
-        </div>
-        <div>
-          <label class="form-label">단백질(g)</label>
-          <input class="form-input" id="r-protein" type="number" placeholder="0">
-        </div>
-        <div>
-          <label class="form-label">지방(g)</label>
-          <input class="form-input" id="r-fat" type="number" placeholder="0">
-        </div>
-        <div>
-          <label class="form-label">나트륨(mg)</label>
-          <input class="form-input" id="r-sodium" type="number" placeholder="0">
-        </div>
+        <div><label class="form-label">탄수화물(g)</label><input class="form-input" id="r-carb" type="number" placeholder="0"></div>
+        <div><label class="form-label">단백질(g)</label><input class="form-input" id="r-protein" type="number" placeholder="0"></div>
+        <div><label class="form-label">지방(g)</label><input class="form-input" id="r-fat" type="number" placeholder="0"></div>
+        <div><label class="form-label">나트륨(mg)</label><input class="form-input" id="r-sodium" type="number" placeholder="0"></div>
       </div>
       <button class="btn-primary" onclick="saveRecipe()">📖 레시피 저장하기</button>
       <button class="btn-secondary" onclick="resetAddPage()" style="margin-top:8px">처음부터 다시</button>
@@ -1067,55 +300,61 @@
   </div>
 </div>
 
-<!-- ── PANTRY PAGE ── -->
+<!-- PANTRY -->
 <div id="page-pantry" class="page">
   <div class="pantry-page">
     <div class="pantry-header">
       <h2>내 재료함 🧺</h2>
       <p>보유한 재료를 등록하면 레시피별로 비교해드려요</p>
     </div>
-
     <div class="pantry-add-bar">
-      <input type="text" id="pantry-input" placeholder="재료 이름 입력 (예: 두부, 계란...)" onkeydown="if(event.key==='Enter') addPantryItem()">
+      <input type="text" id="pantry-input" placeholder="재료 이름 입력 (예: 두부, 계란...)" onkeydown="if(event.key==='Enter')addPantryItem()">
       <button onclick="addPantryItem()">추가</button>
     </div>
-
-    <div class="pantry-section">
-      <div class="pantry-section-title">보유 중인 재료</div>
-    </div>
-    <div class="pantry-grid" id="pantry-grid">
-      <!-- populated by JS -->
-    </div>
-
+    <div class="pantry-section"><div class="pantry-section-title">보유 중인 재료</div></div>
+    <div class="pantry-grid" id="pantry-grid"></div>
     <div id="pantry-empty" style="text-align:center;padding:30px;color:var(--ink-light);font-style:italic;font-size:14px">
       아직 등록된 재료가 없어요.<br>위에서 재료를 추가해보세요 🌿
     </div>
   </div>
 </div>
 
-<!-- ── DETAIL PAGE ── -->
-<div id="page-detail" class="page">
-  <!-- populated dynamically -->
+<!-- DETAIL -->
+<div id="page-detail" class="page"></div>
+
+<!-- CATEGORY MODAL -->
+<div class="modal-overlay" id="cat-modal" onclick="closeCatModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-title">카테고리 관리</div>
+    <div class="modal-desc">한식·양식·일식·중식은 기본 카테고리로 삭제할 수 없어요</div>
+    <div class="modal-add-bar">
+      <input type="text" id="cat-input" placeholder="새 카테고리 이름" onkeydown="if(event.key==='Enter')addCategory()">
+      <button onclick="addCategory()">추가</button>
+    </div>
+    <div class="cat-manage-list" id="cat-manage-list"></div>
+    <button class="modal-close" onclick="closeCatModal()">닫기</button>
+  </div>
 </div>
 
-<!-- FAB -->
 <button class="fab" onclick="goToAdd()">＋</button>
-
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
-// ─── STATE ───────────────────────────────
-let recipes = JSON.parse(localStorage.getItem('hearth-recipes') || '[]');
-let pantry  = JSON.parse(localStorage.getItem('hearth-pantry')  || '[]');
+// ─── STATE ───────────────────────────────────────────────
+const LOCKED_CATS = ['한식','양식','일식','중식'];
+let recipes    = JSON.parse(localStorage.getItem('hearth-recipes')    || '[]');
+let pantry     = JSON.parse(localStorage.getItem('hearth-pantry')     || '[]');
+let categories = JSON.parse(localStorage.getItem('hearth-categories') || JSON.stringify(['한식','양식','일식','중식']));
 let currentCategory = 'all';
 let selectedFile = null;
 let selectedImageBase64 = null;
 
-// ─── INIT ────────────────────────────────
+// ─── INIT ─────────────────────────────────────────────────
 renderHome();
 renderPantry();
+renderCategorySelect();
 
+// ─── NAVIGATION ───────────────────────────────────────────
 function goToAdd() {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -1123,7 +362,6 @@ function goToAdd() {
   document.querySelectorAll('.nav-tab')[1].classList.add('active');
 }
 
-// ─── NAVIGATION ──────────────────────────
 function switchPage(name, tabEl) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -1132,91 +370,156 @@ function switchPage(name, tabEl) {
   if (name === 'home') renderHome();
 }
 
+// ─── HOME ─────────────────────────────────────────────────
+function renderHome() {
+  const grid = document.getElementById('recipe-grid');
+  const filtered = currentCategory === 'all' ? recipes : recipes.filter(r => r.category === currentCategory);
+
+  document.getElementById('stat-recipes').textContent = recipes.length;
+  document.getElementById('stat-pantry').textContent = pantry.length;
+
+  if (pantry.length > 0) {
+    const pl = pantry.map(p => p.toLowerCase());
+    const ready = recipes.filter(r => {
+      const ings = r.ingredients || [];
+      if (!ings.length) return false;
+      return ings.filter(ing => pl.some(p => ing.toLowerCase().includes(p))).length / ings.length >= 0.7;
+    }).length;
+    document.getElementById('stat-ready').textContent = ready;
+  } else {
+    document.getElementById('stat-ready').textContent = '-';
+  }
+
+  // Category chips
+  const row = document.getElementById('category-row');
+  row.innerHTML = `<button class="cat-chip ${currentCategory==='all'?'active':''}" onclick="filterCategory('all',this)">전체</button>`
+    + categories.map(c => `<button class="cat-chip ${currentCategory===c?'active':''}" onclick="filterCategory('${c}',this)">${getCategoryEmoji(c)} ${c}</button>`).join('')
+    + `<button class="cat-chip manage" onclick="openCatModal()">+ 카테고리 편집</button>`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📖</div><h3>아직 레시피가 없어요</h3><p>✨ 추가하기에서 첫 레시피를<br>만들어보세요</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((r, i) => `
+    <div class="recipe-card" onclick="showDetail('${r.id}')" style="animation-delay:${i*0.05}s">
+      ${r.image ? `<img class="recipe-card-img" src="${r.image}" alt="${r.name}">` : `<div class="recipe-card-img-placeholder">${getCategoryEmoji(r.category)}</div>`}
+      ${r.fav ? `<div class="recipe-card-badge">❤️</div>` : ''}
+      <div class="recipe-card-body">
+        <div class="recipe-card-tag">${r.category || '레시피'}</div>
+        <div class="recipe-card-name">${r.name}</div>
+        <div class="recipe-card-meta">${r.time?`<span>${r.time}</span>`:''} ${r.servings?`<span>${r.servings}</span>`:''}</div>
+      </div>
+    </div>`).join('');
+}
+
+function getCategoryEmoji(cat) {
+  const map = {'한식':'🍲','양식':'🍝','일식':'🍱','중식':'🥟','베이킹':'🧁','샐러드':'🥗','디저트':'🍰','간식':'🥨','음료':'🍵','퓨전':'🍜'};
+  return map[cat] || '🍳';
+}
+
+function filterCategory(cat, el) {
+  currentCategory = cat;
+  renderHome();
+}
+
+// ─── DETAIL ───────────────────────────────────────────────
 function showDetail(id) {
   const r = recipes.find(x => x.id === id);
   if (!r) return;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
 
-  // check pantry match
   const ings = r.ingredients || [];
-  const pantryLower = pantry.map(p => p.toLowerCase());
+  const pl = pantry.map(p => p.toLowerCase());
 
-  const detailPage = document.getElementById('page-detail');
-  detailPage.innerHTML = `
+  document.getElementById('page-detail').innerHTML = `
     <div class="detail-hero">
-      ${r.image
-        ? `<img src="${r.image}" alt="${r.name}">`
-        : `<div class="detail-hero-placeholder">🍳</div>`}
+      ${r.image ? `<img src="${r.image}" alt="${r.name}" id="detail-hero-img">` : `<div class="detail-hero-placeholder" id="detail-hero-img">🍳</div>`}
       <button class="detail-back" onclick="goBack()">←</button>
-      <button class="detail-fav" onclick="toggleFav('${r.id}', this)">${r.fav ? '❤️' : '🤍'}</button>
+      <button class="detail-fav" id="fav-btn" onclick="toggleFav('${r.id}',this)">${r.fav?'❤️':'🤍'}</button>
+      <label class="detail-img-btn" for="detail-img-input" title="대표 사진 바꾸기">📷</label>
+      <input type="file" id="detail-img-input" accept="image/*" style="display:none" onchange="changeDetailImage(event,'${r.id}')">
     </div>
     <div class="detail-body">
-      <div class="detail-tag">${r.category || '레시피'}</div>
+      <div class="detail-tag">${r.category||'레시피'}</div>
       <h1 class="detail-title">${r.name}</h1>
       <div class="detail-meta">
-        ${r.time ? `<span>⏱ ${r.time}</span>` : ''}
-        ${r.servings ? `<span>👤 ${r.servings}</span>` : ''}
+        ${r.time?`<span>⏱ ${r.time}</span>`:''}
+        ${r.servings?`<span>👤 ${r.servings}</span>`:''}
       </div>
-
-      ${(r.carb || r.protein || r.fat || r.sodium) ? `
+      ${(r.carb||r.protein||r.fat||r.sodium) ? `
       <div class="nutrition-card">
         <div class="nutrition-title">영양 정보 (1인분 기준)</div>
         <div class="nutrition-grid">
-          <div class="nutrition-item">
-            <div class="nutrition-value">${r.carb || '-'}<span class="nutrition-unit">g</span></div>
-            <div class="nutrition-label">탄수화물</div>
-          </div>
-          <div class="nutrition-item">
-            <div class="nutrition-value">${r.protein || '-'}<span class="nutrition-unit">g</span></div>
-            <div class="nutrition-label">단백질</div>
-          </div>
-          <div class="nutrition-item">
-            <div class="nutrition-value">${r.fat || '-'}<span class="nutrition-unit">g</span></div>
-            <div class="nutrition-label">지방</div>
-          </div>
-          <div class="nutrition-item">
-            <div class="nutrition-value">${r.sodium || '-'}<span class="nutrition-unit">mg</span></div>
-            <div class="nutrition-label">나트륨</div>
-          </div>
+          <div class="nutrition-item"><div class="nutrition-value">${r.carb||'-'}<span class="nutrition-unit">g</span></div><div class="nutrition-label">탄수화물</div></div>
+          <div class="nutrition-item"><div class="nutrition-value">${r.protein||'-'}<span class="nutrition-unit">g</span></div><div class="nutrition-label">단백질</div></div>
+          <div class="nutrition-item"><div class="nutrition-value">${r.fat||'-'}<span class="nutrition-unit">g</span></div><div class="nutrition-label">지방</div></div>
+          <div class="nutrition-item"><div class="nutrition-value">${r.sodium||'-'}<span class="nutrition-unit">mg</span></div><div class="nutrition-label">나트륨</div></div>
         </div>
       </div>` : ''}
-
       <div class="section-title">재료</div>
       <ul class="ingredient-list">
         ${ings.map(ing => {
-          const ingName = ing.split(/[\d\/]+/)[0].replace(/[가-힣a-zA-Z]+$/,'').trim() || ing;
-          const matched = pantryLower.some(p => ing.toLowerCase().includes(p) || p.includes(ing.toLowerCase().replace(/[0-9\s\/g]/g,'').substring(0,2)));
+          const matched = pl.length > 0 && pl.some(p => ing.toLowerCase().includes(p));
           return `<li class="ingredient-item">
-            <span class="ing-dot ${matched ? 'have' : 'need'}"></span>
+            <span class="ing-dot ${pl.length>0?(matched?'have':'need'):''}"></span>
             <span class="ing-name">${ing}</span>
-            ${pantry.length > 0 ? `<span class="ing-status ${matched ? 'have' : 'need'}">${matched ? '보유' : '구매필요'}</span>` : ''}
+            ${pl.length>0?`<span class="ing-status ${matched?'have':'need'}">${matched?'보유':'구매필요'}</span>`:''}
           </li>`;
         }).join('')}
       </ul>
-
-      ${pantry.length === 0 ? `<p style="font-size:13px;color:var(--ink-light);font-style:italic;margin-bottom:16px">💡 재료함에 내 재료를 등록하면 비교해드려요</p>` : ''}
-
+      ${pantry.length===0?`<p style="font-size:13px;color:var(--ink-light);font-style:italic;margin-bottom:16px">💡 재료함에 내 재료를 등록하면 비교해드려요</p>`:''}
       <hr class="divider">
-
       <div class="section-title">만드는 방법</div>
       <ol class="step-list">
-        ${(r.steps || []).map((step, i) => `
-          <li class="step-item">
-            <span class="step-num">${i+1}</span>
-            <span class="step-text">${step}</span>
-          </li>
-        `).join('')}
+        ${(r.steps||[]).map((step,i)=>`<li class="step-item"><span class="step-num">${i+1}</span><span class="step-text">${step}</span></li>`).join('')}
       </ol>
-
       <hr class="divider">
+      <button class="btn-secondary" onclick="deleteRecipe('${r.id}')" style="margin-top:8px;color:var(--terracotta);border-color:var(--terracotta)">이 레시피 삭제하기</button>
+    </div>`;
 
-      <button class="btn-secondary" onclick="deleteRecipe('${r.id}')" style="margin-top:8px;color:var(--terracotta);border-color:var(--terracotta)">
-        이 레시피 삭제하기
-      </button>
-    </div>
-  `;
-  detailPage.classList.add('active');
+  document.getElementById('page-detail').classList.add('active');
+}
+
+// 대표 이미지 바꾸기
+function changeDetailImage(e, id) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const MAX = 1024;
+      let w = img.width, h = img.height;
+      if (w > MAX || h > MAX) {
+        if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+        else { w = Math.round(w * MAX / h); h = MAX; }
+      }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.85);
+
+      const r = recipes.find(x => x.id === id);
+      if (!r) return;
+      r.image = compressed;
+      localStorage.setItem('hearth-recipes', JSON.stringify(recipes));
+
+      // 화면 이미지 즉시 교체
+      const heroEl = document.getElementById('detail-hero-img');
+      if (heroEl) {
+        const newImg = document.createElement('img');
+        newImg.src = compressed;
+        newImg.id = 'detail-hero-img';
+        newImg.style.cssText = 'width:100%;height:220px;object-fit:cover;display:block;';
+        heroEl.replaceWith(newImg);
+      }
+      showToast('📸 대표 사진이 바뀌었어요!');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 function goBack() {
@@ -1226,80 +529,84 @@ function goBack() {
   renderHome();
 }
 
-// ─── HOME RENDER ─────────────────────────
-function renderHome() {
-  const grid = document.getElementById('recipe-grid');
-  let filtered = currentCategory === 'all' ? recipes : recipes.filter(r => r.category === currentCategory);
-
-  document.getElementById('stat-recipes').textContent = recipes.length;
-  document.getElementById('stat-pantry').textContent = pantry.length;
-
-  // count recipes where all ingredients have pantry match (simplified)
-  if (pantry.length > 0) {
-    const pantryLower = pantry.map(p => p.toLowerCase());
-    const ready = recipes.filter(r => {
-      const ings = r.ingredients || [];
-      if (!ings.length) return false;
-      const matched = ings.filter(ing => pantryLower.some(p => ing.toLowerCase().includes(p)));
-      return matched.length / ings.length >= 0.7;
-    }).length;
-    document.getElementById('stat-ready').textContent = ready;
-  } else {
-    document.getElementById('stat-ready').textContent = '-';
-  }
-
-  if (!filtered.length) {
-    grid.innerHTML = `
-      <div class="empty-state" style="grid-column:1/-1">
-        <div class="empty-icon">📖</div>
-        <h3>아직 레시피가 없어요</h3>
-        <p>✨ 추가하기에서 첫 레시피를<br>만들어보세요</p>
-      </div>`;
-    return;
-  }
-
-  grid.innerHTML = filtered.map((r, i) => `
-    <div class="recipe-card" onclick="showDetail('${r.id}')" style="animation-delay:${i*0.05}s">
-      ${r.image
-        ? `<img class="recipe-card-img" src="${r.image}" alt="${r.name}">`
-        : `<div class="recipe-card-img-placeholder">${getCategoryEmoji(r.category)}</div>`}
-      ${r.fav ? `<div class="recipe-card-badge">❤️</div>` : ''}
-      <div class="recipe-card-body">
-        <div class="recipe-card-tag">${r.category || '레시피'}</div>
-        <div class="recipe-card-name">${r.name}</div>
-        <div class="recipe-card-meta">
-          ${r.time ? `<span>${r.time}</span>` : ''}
-          ${r.servings ? `<span>${r.servings}</span>` : ''}
-        </div>
-      </div>
-    </div>
-  `).join('');
+// ─── CATEGORY MANAGEMENT ──────────────────────────────────
+function renderCategorySelect() {
+  const sel = document.getElementById('r-category');
+  if (!sel) return;
+  sel.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
 }
 
-function getCategoryEmoji(cat) {
-  const map = { '한식':'🍲','양식':'🍝','일식':'🍱','중식':'🥟','베이킹':'🧁','샐러드':'🥗' };
-  return map[cat] || '🍳';
+function openCatModal() {
+  renderCatManageList();
+  document.getElementById('cat-modal').classList.add('open');
 }
 
-function filterCategory(cat, el) {
-  currentCategory = cat;
-  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
-  el.classList.add('active');
+function closeCatModal(e) {
+  if (e && e.target !== document.getElementById('cat-modal')) return;
+  document.getElementById('cat-modal').classList.remove('open');
   renderHome();
+  renderCategorySelect();
 }
 
-// ─── ADD / ANALYZE ────────────────────────
+function renderCatManageList() {
+  document.getElementById('cat-manage-list').innerHTML = categories.map(c => `
+    <div class="cat-manage-item">
+      <span class="cat-manage-name">${getCategoryEmoji(c)} ${c}</span>
+      ${LOCKED_CATS.includes(c)
+        ? `<span class="cat-locked">기본</span>`
+        : `<button class="cat-manage-del" onclick="deleteCategory('${c}')">✕</button>`}
+    </div>`).join('');
+}
+
+function addCategory() {
+  const input = document.getElementById('cat-input');
+  const val = input.value.trim();
+  if (!val) return;
+  if (categories.includes(val)) { showToast('이미 있는 카테고리예요'); return; }
+  categories.push(val);
+  localStorage.setItem('hearth-categories', JSON.stringify(categories));
+  input.value = '';
+  renderCatManageList();
+  showToast(`✅ "${val}" 카테고리가 추가됐어요`);
+}
+
+function deleteCategory(cat) {
+  if (LOCKED_CATS.includes(cat)) return;
+  if (!confirm(`"${cat}" 카테고리를 삭제할까요?\n해당 카테고리의 레시피는 '기타'로 변경돼요.`)) return;
+  categories = categories.filter(c => c !== cat);
+  recipes.forEach(r => { if (r.category === cat) r.category = '기타'; });
+  localStorage.setItem('hearth-categories', JSON.stringify(categories));
+  localStorage.setItem('hearth-recipes', JSON.stringify(recipes));
+  renderCatManageList();
+  showToast(`"${cat}" 카테고리가 삭제됐어요`);
+}
+
+// ─── ADD / ANALYZE ────────────────────────────────────────
 function handleFileSelect(e) {
   const file = e.target.files[0];
   if (!file) return;
-  selectedFile = file;
   const reader = new FileReader();
   reader.onload = (ev) => {
-    selectedImageBase64 = ev.target.result.split(',')[1];
-    document.getElementById('preview-img').src = ev.target.result;
-    document.getElementById('upload-preview').style.display = 'block';
-    document.getElementById('upload-zone').style.display = 'none';
-    document.getElementById('analyze-btn').disabled = false;
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const MAX = 1024;
+      let w = img.width, h = img.height;
+      if (w > MAX || h > MAX) {
+        if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+        else { w = Math.round(w * MAX / h); h = MAX; }
+      }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.85);
+      selectedImageBase64 = compressed.split(',')[1];
+      selectedFile = { type: 'image/jpeg' };
+      document.getElementById('preview-img').src = compressed;
+      document.getElementById('upload-preview').style.display = 'block';
+      document.getElementById('upload-zone').style.display = 'none';
+      document.getElementById('analyze-btn').disabled = false;
+    };
+    img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 }
@@ -1337,49 +644,27 @@ async function analyzeRecipe() {
         messages: [{
           role: 'user',
           content: [
-            {
-              type: 'image',
-              source: { type: 'base64', media_type: selectedFile.type, data: selectedImageBase64 }
-            },
-            {
-              type: 'text',
-              text: `이 이미지에서 요리 레시피를 추출해주세요. 정확히 아래 JSON 형식으로만 응답하세요. 다른 텍스트는 절대 포함하지 마세요.
+            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: selectedImageBase64 } },
+            { type: 'text', text: `이 이미지에서 요리 레시피를 추출해주세요. 정확히 아래 JSON 형식으로만 응답하세요. 다른 텍스트는 절대 포함하지 마세요.
 
-{
-  "name": "레시피 이름",
-  "category": "한식 또는 양식 또는 일식 또는 중식 또는 베이킹 또는 샐러드 또는 기타",
-  "time": "조리 시간 (예: 30분)",
-  "servings": "인분 (예: 2인분)",
-  "ingredients": ["재료1 양", "재료2 양"],
-  "steps": ["1단계 설명", "2단계 설명"],
-  "carb": 탄수화물g(숫자만),
-  "protein": 단백질g(숫자만),
-  "fat": 지방g(숫자만),
-  "sodium": 나트륨mg(숫자만)
-}
+{"name":"레시피 이름","category":"한식 또는 양식 또는 일식 또는 중식 또는 기타","time":"조리 시간(예:30분)","servings":"인분(예:2인분)","ingredients":["재료1 양","재료2 양"],"steps":["1단계","2단계"],"carb":탄수화물g숫자,"protein":단백질g숫자,"fat":지방g숫자,"sodium":나트륨mg숫자}
 
-레시피 정보가 이미지에 없거나 불분명한 경우 빈 문자열 또는 0으로 채우세요.`
-            }
+레시피 정보가 없거나 불분명하면 빈 문자열 또는 0으로 채우세요.` }
           ]
         }]
       })
     });
 
     const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error?.message || '분석 중 오류가 발생했어요');
-    }
+    if (!response.ok) throw new Error(data.error?.message || '분석 중 오류가 발생했어요');
 
     const text = data.content[0].text.trim();
-    const jsonMatch = text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) throw new Error('레시피 정보를 읽지 못했어요. 다른 사진을 시도해보세요.');
+    const match = text.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error('레시피 정보를 읽지 못했어요. 다른 사진을 시도해보세요.');
 
-    const recipe = JSON.parse(jsonMatch[0]);
-
-    // Fill form
+    const recipe = JSON.parse(match[0]);
     document.getElementById('r-name').value = recipe.name || '';
-    document.getElementById('r-category').value = recipe.category || '기타';
+    document.getElementById('r-category').value = categories.includes(recipe.category) ? recipe.category : categories[0];
     document.getElementById('r-time').value = recipe.time || '';
     document.getElementById('r-servings').value = recipe.servings || '';
     document.getElementById('r-ingredients').value = (recipe.ingredients || []).join('\n');
@@ -1403,7 +688,6 @@ async function analyzeRecipe() {
 function saveRecipe() {
   const name = document.getElementById('r-name').value.trim();
   if (!name) { showToast('레시피 이름을 입력해주세요'); return; }
-
   const recipe = {
     id: Date.now().toString(),
     name,
@@ -1420,13 +704,11 @@ function saveRecipe() {
     fav: false,
     createdAt: new Date().toISOString()
   };
-
   recipes.unshift(recipe);
   localStorage.setItem('hearth-recipes', JSON.stringify(recipes));
   showToast('📖 레시피가 저장되었어요!');
   resetAddPage();
   switchPage('home', document.querySelectorAll('.nav-tab')[0]);
-  renderHome();
 }
 
 function resetAddPage() {
@@ -1438,22 +720,17 @@ function resetAddPage() {
   hideError();
 }
 
-// ─── PANTRY ──────────────────────────────
+// ─── PANTRY ───────────────────────────────────────────────
 function renderPantry() {
   const grid = document.getElementById('pantry-grid');
   const empty = document.getElementById('pantry-empty');
-  if (!pantry.length) {
-    grid.innerHTML = '';
-    empty.style.display = 'block';
-    return;
-  }
+  if (!pantry.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
   grid.innerHTML = pantry.map(item => `
     <div class="pantry-chip">
       <span>${item}</span>
       <button class="chip-remove" onclick="removePantryItem('${item}')">✕</button>
-    </div>
-  `).join('');
+    </div>`).join('');
   document.getElementById('stat-pantry').textContent = pantry.length;
 }
 
@@ -1475,7 +752,7 @@ function removePantryItem(item) {
   renderPantry();
 }
 
-// ─── MISC ────────────────────────────────
+// ─── MISC ─────────────────────────────────────────────────
 function toggleFav(id, btn) {
   const r = recipes.find(x => x.id === id);
   if (!r) return;
@@ -1498,16 +775,8 @@ function showToast(msg) {
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2800);
 }
-
-function showError(msg) {
-  const e = document.getElementById('error-box');
-  e.textContent = msg;
-  e.classList.add('visible');
-}
-
-function hideError() {
-  document.getElementById('error-box').classList.remove('visible');
-}
+function showError(msg) { const e = document.getElementById('error-box'); e.textContent = msg; e.classList.add('visible'); }
+function hideError() { document.getElementById('error-box').classList.remove('visible'); }
 
 // Drag & drop
 const zone = document.getElementById('upload-zone');
@@ -1517,12 +786,7 @@ zone.addEventListener('drop', e => {
   e.preventDefault();
   zone.classList.remove('dragover');
   const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('image/')) {
-    const dt = new DataTransfer();
-    dt.items.add(file);
-    document.getElementById('file-input').files = dt.files;
-    handleFileSelect({ target: { files: [file] } });
-  }
+  if (file && file.type.startsWith('image/')) handleFileSelect({ target: { files: [file] } });
 });
 </script>
 </body>
